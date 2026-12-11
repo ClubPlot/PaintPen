@@ -5,7 +5,9 @@ live over a WebSocket bridge. Draw in an MS Paint-style canvas and the strokes c
 out in ink.
 
 There is no backend here — the app talks to a socket-to-serial bridge running on the
-plotter host (`DEFAULT_URL` in `src/plot.ts`).
+plotter host. Set its address as `VITE_PLOTTER_URL` in a `.env` file (not committed), e.g.
+`VITE_PLOTTER_URL=ws://plotpi.ts.batchmate.cloud:8181/`. Without one, `DEFAULT_URL` in
+`src/plot.ts` falls back to the secure websocket, `wss://plotpi.ts.batchmate.cloud`.
 
 ## Running it
 
